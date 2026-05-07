@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# uv-managed virtual env
+.venv/
+.python-version-local
+
+# Environment (template lives at .env.example)
+.env
+.env.local
+
+# Local SQLite DB — auto-created on first run, contains personal task history
+sayly.db
+sayly.db-journal
+sayly.db-wal
+sayly.db-shm
+
+# Local hook / agent state (per-machine)
+.remember/
+
+# Test / cache
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/

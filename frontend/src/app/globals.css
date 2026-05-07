@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+/* ────────────────────────────────────────────────────────────────
+   Sayly · Editorial Commonplace Book design system
+   Inspiration: literary periodicals, writers' notebooks, hand-set type.
+   ──────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Paper & ink */
+  --paper: #f3ede2;          /* warm bone / aged paper */
+  --paper-card: #fbf8f1;     /* whiter card on paper */
+  --paper-deep: #ebe3d2;     /* slightly darker for depth */
+
+  /* Ink */
+  --ink: #1c1816;            /* warm deep ink, not pure black */
+  --ink-soft: #4d4642;       /* secondary text */
+  --ink-whisper: #8d8079;    /* tertiary / metadata */
+  --rule: #d2c5ad;           /* hairline divider */
+  --rule-soft: #e3dac3;
+
+  /* Accent */
+  --clay: #b85a3c;           /* terracotta — a single bold accent */
+  --clay-deep: #8e422c;
+  --clay-whisper: rgba(184, 90, 60, 0.08);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-card: var(--paper-card);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-whisper: var(--ink-whisper);
+  --color-rule: var(--rule);
+  --color-rule-soft: var(--rule-soft);
+  --color-clay: var(--clay);
+  --color-clay-deep: var(--clay-deep);
+
+  --font-display: var(--font-fraunces), "Iowan Old Style", "Apple Garamond",
+    Baskerville, Georgia, serif;
+  --font-mono: var(--font-plex-mono), "SFMono-Regular", Menlo, monospace;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-feature-settings: "kern", "liga", "dlig", "ss01", "ss02";
+  /* Subtle warmth: soft radial highlights baked into the paper */
+  background-image:
+    radial-gradient(ellipse 80% 60% at 15% 0%, rgba(184, 90, 60, 0.05), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(28, 24, 22, 0.04), transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Selection — clay highlight */
+::selection {
+  background: var(--clay);
+  color: var(--paper);
+}
+
+/* ────────────────────────────────────────────────────────────────
+   Typography helpers
+   ──────────────────────────────────────────────────────────────── */
+
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 18, "SOFT" 30;
+}
+
+/* Wordmark with Fraunces' display optical size + softness */
+.wordmark {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  font-style: italic;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* All-caps editorial label (mono, letter-spaced) */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ink-whisper);
+}
+
+/* Roman numeral drop-cap */
+.numeral {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 300;
+  font-size: 4rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--clay);
+}
+
+/* ────────────────────────────────────────────────────────────────
+   Animations — gentle, paper-like
+   ──────────────────────────────────────────────────────────────── */
+
+@keyframes ink-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ink-blot {
+  from { opacity: 0; transform: scale(0.985); filter: blur(2px); }
+  to   { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+@keyframes shimmer-paper {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 0.85; }
+}
+
+@keyframes draw-rule {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.animate-ink-rise   { animation: ink-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.animate-ink-blot   { animation: ink-blot 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.animate-shimmer    { animation: shimmer-paper 1.6s ease-in-out infinite; }
+.animate-draw-rule  { animation: draw-rule 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 200ms both; transform-origin: left; }
+
+/* ────────────────────────────────────────────────────────────────
+   Form fields — minimal: no boxes, just bottom rules
+   ──────────────────────────────────────────────────────────────── */
+
+.field-bare {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: 0.5rem 0;
+  outline: none;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  color: var(--ink);
+  width: 100%;
+  transition: border-color 220ms ease, padding 220ms ease;
+}
+.field-bare::placeholder {
+  color: var(--ink-whisper);
+  /* No italic — CJK placeholders look bad when browser-skewed. The whisper color
+     alone is enough to read as placeholder. */
+}
+/* Latin-only fields can opt into italic placeholders via .placeholder-italic */
+.field-bare.placeholder-italic::placeholder {
+  font-style: italic;
+}
+.field-bare:focus {
+  border-bottom-color: var(--clay);
+}
+
+/* Primary action — typographic stamp */
+.btn-clay {
+  background: var(--clay);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  padding: 0.875rem 1.75rem;
+  border: 0;
+  cursor: pointer;
+  transition: background 200ms ease, transform 200ms ease, letter-spacing 300ms ease;
+  position: relative;
+}
+.btn-clay:hover:not(:disabled) {
+  background: var(--clay-deep);
+  letter-spacing: 0.28em;
+}
+.btn-clay:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn-clay:disabled {
+  background: var(--ink-whisper);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ────────────────────────────────────────────────────────────────
+   Asterism divider (typographic flourish: ⁂)
+   ──────────────────────────────────────────────────────────────── */
+.asterism {
+  font-family: var(--font-display);
+  color: var(--clay);
+  font-size: 1.25rem;
+  letter-spacing: 0.5em;
+  text-align: center;
+  user-select: none;
+}
